@@ -3170,6 +3170,412 @@
         ]
       },
       {
+        "text": "GR32_Bindings",
+        "collapsed": true,
+        "link": "/api/GR32_Bindings/",
+        "items": [
+          {
+            "text": "Classes",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "TFunctionRegistry",
+                "collapsed": true,
+                "link": "/api/GR32_Bindings/TFunctionRegistry/",
+                "items": [
+                  {
+                    "text": "Constructors",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Create",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/Create"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Methods",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Add",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/Add"
+                      },
+                      {
+                        "text": "Clear",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/Clear"
+                      },
+                      {
+                        "text": "EnsureProfiled",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/EnsureProfiled"
+                      },
+                      {
+                        "text": "FindBinding",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/FindBinding"
+                      },
+                      {
+                        "text": "FindFunction",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/FindFunction"
+                      },
+                      {
+                        "text": "FindImplementation",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/FindImplementation"
+                      },
+                      {
+                        "text": "FindRegistry",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/FindRegistry"
+                      },
+                      {
+                        "text": "GetEnumerator",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/GetEnumerator"
+                      },
+                      {
+                        "text": "NewRegistry",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/NewRegistry"
+                      },
+                      {
+                        "text": "ProfileAll",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/ProfileAll"
+                      },
+                      {
+                        "text": "Rebind",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/Rebind"
+                      },
+                      {
+                        "text": "RebindAll",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/RebindAll"
+                      },
+                      {
+                        "text": "RegisterBinding",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/RegisterBinding"
+                      },
+                      {
+                        "text": "ReprofileAll",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/ReprofileAll"
+                      },
+                      {
+                        "text": "ResetDeferredProfiling",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/ResetDeferredProfiling"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Properties",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "BindingRegistries",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/BindingRegistries"
+                      },
+                      {
+                        "text": "Bindings",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/Bindings"
+                      },
+                      {
+                        "text": "HasDeferredProfiled",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/HasDeferredProfiled"
+                      },
+                      {
+                        "text": "Name",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/Name"
+                      },
+                      {
+                        "text": "NeedRebind",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/NeedRebind"
+                      },
+                      {
+                        "text": "ProfilerEngine",
+                        "link": "/api/GR32_Bindings/TFunctionRegistry/ProfilerEngine"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Constants",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "Binding Priority Constants",
+                "link": "/api/GR32_Bindings/Binding Priority Constants"
+              },
+              {
+                "text": "INVALID_PRIORITY",
+                "link": "/api/GR32_Bindings/INVALID_PRIORITY"
+              }
+            ]
+          },
+          {
+            "text": "Interfaces",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "IBindingInfo",
+                "collapsed": true,
+                "link": "/api/GR32_Bindings/IBindingInfo/",
+                "items": [
+                  {
+                    "text": "Methods",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Add",
+                        "link": "/api/GR32_Bindings/IBindingInfo/Add"
+                      },
+                      {
+                        "text": "FindFunction",
+                        "link": "/api/GR32_Bindings/IBindingInfo/FindFunction"
+                      },
+                      {
+                        "text": "FindImplementation",
+                        "link": "/api/GR32_Bindings/IBindingInfo/FindImplementation"
+                      },
+                      {
+                        "text": "GetEnumerator",
+                        "link": "/api/GR32_Bindings/IBindingInfo/GetEnumerator"
+                      },
+                      {
+                        "text": "Rebind",
+                        "link": "/api/GR32_Bindings/IBindingInfo/Rebind"
+                      },
+                      {
+                        "text": "RegisterBenchmark",
+                        "link": "/api/GR32_Bindings/IBindingInfo/RegisterBenchmark"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Properties",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Benchmark",
+                        "link": "/api/GR32_Bindings/IBindingInfo/Benchmark"
+                      },
+                      {
+                        "text": "BenchmarkMode",
+                        "link": "/api/GR32_Bindings/IBindingInfo/BenchmarkMode"
+                      },
+                      {
+                        "text": "BenchmarkVersion",
+                        "link": "/api/GR32_Bindings/IBindingInfo/BenchmarkVersion"
+                      },
+                      {
+                        "text": "BindVariable",
+                        "link": "/api/GR32_Bindings/IBindingInfo/BindVariable"
+                      },
+                      {
+                        "text": "FunctionID",
+                        "link": "/api/GR32_Bindings/IBindingInfo/FunctionID"
+                      },
+                      {
+                        "text": "HasName",
+                        "link": "/api/GR32_Bindings/IBindingInfo/HasName"
+                      },
+                      {
+                        "text": "Name",
+                        "link": "/api/GR32_Bindings/IBindingInfo/Name"
+                      },
+                      {
+                        "text": "NeedRebind",
+                        "link": "/api/GR32_Bindings/IBindingInfo/NeedRebind"
+                      },
+                      {
+                        "text": "ProfiledSignature",
+                        "link": "/api/GR32_Bindings/IBindingInfo/ProfiledSignature"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "IBindingProfiler",
+                "collapsed": true,
+                "link": "/api/GR32_Bindings/IBindingProfiler/",
+                "items": [
+                  {
+                    "text": "Methods",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Next",
+                        "link": "/api/GR32_Bindings/IBindingProfiler/Next"
+                      },
+                      {
+                        "text": "Pause",
+                        "link": "/api/GR32_Bindings/IBindingProfiler/Pause"
+                      },
+                      {
+                        "text": "Resume",
+                        "link": "/api/GR32_Bindings/IBindingProfiler/Resume"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "IBindingProfilerEngine",
+                "collapsed": true,
+                "link": "/api/GR32_Bindings/IBindingProfilerEngine/",
+                "items": [
+                  {
+                    "text": "Methods",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "ClearCache",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/ClearCache"
+                      },
+                      {
+                        "text": "ProfileAll",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/ProfileAll"
+                      },
+                      {
+                        "text": "ProfileBinding",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/ProfileBinding"
+                      },
+                      {
+                        "text": "ProfileRegistry",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/ProfileRegistry"
+                      },
+                      {
+                        "text": "TryLoadProfile",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/TryLoadProfile"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Properties",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Enabled",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/Enabled"
+                      },
+                      {
+                        "text": "NoiseThreshold",
+                        "link": "/api/GR32_Bindings/IBindingProfilerEngine/NoiseThreshold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "IFunctionInfo",
+                "collapsed": true,
+                "link": "/api/GR32_Bindings/IFunctionInfo/",
+                "items": [
+                  {
+                    "text": "Methods",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "ClearProfileScore",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/ClearProfileScore"
+                      },
+                      {
+                        "text": "SetProfileScore",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/SetProfileScore"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Properties",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "Binding",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/Binding"
+                      },
+                      {
+                        "text": "Enabled",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/Enabled"
+                      },
+                      {
+                        "text": "Flags",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/Flags"
+                      },
+                      {
+                        "text": "HasName",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/HasName"
+                      },
+                      {
+                        "text": "HasProfileScore",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/HasProfileScore"
+                      },
+                      {
+                        "text": "InstructionSupport",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/InstructionSupport"
+                      },
+                      {
+                        "text": "Name",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/Name"
+                      },
+                      {
+                        "text": "Priority",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/Priority"
+                      },
+                      {
+                        "text": "Proc",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/Proc"
+                      },
+                      {
+                        "text": "ProfileScore",
+                        "link": "/api/GR32_Bindings/IFunctionInfo/ProfileScore"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Routines",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "DefaultPriorityProc",
+                "link": "/api/GR32_Bindings/DefaultPriorityProc"
+              },
+              {
+                "text": "NewRegistry",
+                "link": "/api/GR32_Bindings/NewRegistry"
+              }
+            ]
+          },
+          {
+            "text": "Types",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "TBindingBenchmark",
+                "link": "/api/GR32_Bindings/TBindingBenchmark"
+              },
+              {
+                "text": "TBindingBenchmarkMode",
+                "link": "/api/GR32_Bindings/TBindingBenchmarkMode"
+              },
+              {
+                "text": "TFunctionPriority",
+                "link": "/api/GR32_Bindings/TFunctionPriority"
+              }
+            ]
+          },
+          {
+            "text": "Variables",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "DefaultPriority",
+                "link": "/api/GR32_Bindings/DefaultPriority"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "text": "GR32_Blend",
         "collapsed": true,
         "link": "/api/GR32_Blend/",
@@ -22042,6 +22448,86 @@
               {
                 "text": "BigEndian",
                 "link": "/api/GR32.BigEndian/BigEndian"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "text": "GR32.Bindings.Profiler",
+        "collapsed": true,
+        "link": "/api/GR32.Bindings.Profiler/",
+        "items": [
+          {
+            "text": "Classes",
+            "collapsed": true,
+            "items": [
+              {
+                "text": "TBindingProfiler",
+                "collapsed": true,
+                "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/",
+                "items": [
+                  {
+                    "text": "Methods",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "ClearCache",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ClearCache"
+                      },
+                      {
+                        "text": "CurrentCacheFileName",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/CurrentCacheFileName"
+                      },
+                      {
+                        "text": "Engine",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/Engine"
+                      },
+                      {
+                        "text": "EnvironmentFingerprint",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/EnvironmentFingerprint"
+                      },
+                      {
+                        "text": "ProfileBinding",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ProfileBinding"
+                      },
+                      {
+                        "text": "ProfileRegistry",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ProfileRegistry"
+                      },
+                      {
+                        "text": "ReprofileAll",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ReprofileAll"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Properties",
+                    "collapsed": true,
+                    "items": [
+                      {
+                        "text": "CachePath",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/CachePath"
+                      },
+                      {
+                        "text": "Enabled",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/Enabled"
+                      },
+                      {
+                        "text": "NoiseThreshold",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/NoiseThreshold"
+                      },
+                      {
+                        "text": "ProfileDebugBuilds",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ProfileDebugBuilds"
+                      },
+                      {
+                        "text": "TimeBudgetMs",
+                        "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/TimeBudgetMs"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
