@@ -21,7 +21,6 @@ Graphics32 is a fast 32-bit graphics library optimized for Delphi and Lazarus/FP
 
 - [GR32](/api/GR32): Core foundation of the Graphics32 library containing 32-bit ARGB color definitions, base bitmap classes, and pixel utility routines.
 - [GR32.BigEndian](/api/GR32.BigEndian): Provides static methods for reading and writing multi-byte integers to and from streams in Big Endian byte order.
-- [GR32.Bindings.Profiler](/api/GR32.Bindings.Profiler): Implements the default run-time binding profiler engine with P-core affinity pinning, interleaved benchmarking, and atomic INI caching.
 - [GR32.Blend.Modes](/api/GR32.Blend.Modes): Provides an extensible blend mode registry service and object-oriented blender class hierarchy for Graphics32.
 - [GR32.Blend.Modes.Extra](/api/GR32.Blend.Modes.Extra): Provides utility alpha channel masking and erasing blend modes for Graphics32.
 - [GR32.Blend.Modes.PhotoShop](/api/GR32.Blend.Modes.PhotoShop): Provides Adobe Photoshop and W3C compliant separable, non-separable, and component blend modes for Graphics32.
@@ -38,7 +37,6 @@ Graphics32 is a fast 32-bit graphics library optimized for Delphi and Lazarus/FP
 - [GR32_Backends_Generic](/api/GR32_Backends_Generic): Provides platform-independent heap memory and memory-mapped file surface backends.
 - [GR32_Backends_LCL_Win](/api/GR32_Backends_LCL_Win): Provides Lazarus LCL Win32/Win64 surface backend implementations utilizing LCLIntf and Windows GDI.
 - [GR32_Backends_VCL](/api/GR32_Backends_VCL): Provides Windows GDI device context, memory-mapped file GDI, and lightweight GDI memory backends for Delphi VCL.
-- [GR32_Bindings](/api/GR32_Bindings): Provides the run-time function binding registry, CPU-aware dispatch resolution, and profiling hooks.
 - [GR32_Blend](/api/GR32_Blend): Provides core alpha blending, compositing, linear combination, color algebra, premultiplication, and optimized lookup tables for 32-bit ARGB pixel operations.
 - [GR32_Brushes](/api/GR32_Brushes): Provides vector polygon brush effects including solid filling, stroking, growing, dashing, and nested brush pipelines.
 - [GR32_ColorGradients](/api/GR32_ColorGradients): Provides smooth color gradient generation, lookup tables, spatial gradient samplers, and polygon gradient fillers for Graphics32.
