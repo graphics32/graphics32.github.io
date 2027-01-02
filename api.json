@@ -8389,6 +8389,354 @@
       "variables": []
     },
     {
+      "name": "GR32.Bindings.Profiler",
+      "entity": "GR32.Bindings.Profiler",
+      "kind": "Unit",
+      "summary": "Implements the default run-time binding profiler engine with P-core affinity pinning, interleaved benchmarking, and atomic INI caching.",
+      "link": "/api/GR32.Bindings.Profiler",
+      "classes": [
+        {
+          "name": "TBindingProfiler",
+          "entity": "TBindingProfiler",
+          "unit": "GR32.Bindings.Profiler",
+          "kind": "Class",
+          "scope": "Public",
+          "declaration": "TBindingProfiler = class",
+          "inheritance": [
+            "TBindingProfiler"
+          ],
+          "summary": "Static control surface for configuring, querying, and invoking the default run-time binding profiler engine.",
+          "link": "/api/GR32.Bindings.Profiler/TBindingProfiler",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "ClearCache",
+              "entity": "TBindingProfiler.ClearCache",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Deletes the persisted cache file for the current environment and clears all in-memory profile scores.",
+              "declaration": "class procedure ClearCache; static;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ClearCache]]",
+                "[[TBindingProfiler.ReprofileAll]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ClearCache"
+            },
+            {
+              "name": "CurrentCacheFileName",
+              "entity": "TBindingProfiler.CurrentCacheFileName",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Returns the full file path of the INI profile cache file for the current environment.",
+              "declaration": "class function CurrentCacheFileName: string; static;",
+              "parameters": [],
+              "returns": [
+                {
+                  "type": "string",
+                  "description": "Full path to `profiles_<fingerprint>.ini`, or an empty string if no cache directory could be resolved."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.CachePath]]",
+                "[[TBindingProfiler.EnvironmentFingerprint]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/CurrentCacheFileName"
+            },
+            {
+              "name": "Engine",
+              "entity": "TBindingProfiler.Engine",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Returns the singleton IBindingProfilerEngine instance implemented by this unit.",
+              "declaration": "class function Engine: IBindingProfilerEngine; static;",
+              "parameters": [],
+              "returns": [
+                {
+                  "type": "IBindingProfilerEngine",
+                  "description": "The default profiler engine interface."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine]]",
+                "[[TFunctionRegistry.ProfilerEngine]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/Engine"
+            },
+            {
+              "name": "EnvironmentFingerprint",
+              "entity": "TBindingProfiler.EnvironmentFingerprint",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Computes the 64-bit hexadecimal fingerprint identifying the current CPU, ISA support, architecture, compiler version/build mode, and library version.",
+              "declaration": "class function EnvironmentFingerprint: string; static;",
+              "parameters": [],
+              "returns": [
+                {
+                  "type": "string",
+                  "description": "16-character uppercase hexadecimal FNV-1a hash string."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.CurrentCacheFileName]]",
+                "[[TBindingProfiler.LibraryVersion]]",
+                "[[GR32_System.CPU]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/EnvironmentFingerprint"
+            },
+            {
+              "name": "ProfileBinding",
+              "entity": "TBindingProfiler.ProfileBinding",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Profiles a single binding (including bmExplicit bindings) and rebinds it to the winning variant.",
+              "declaration": "class function ProfileBinding(Registry: TFunctionRegistry; const Binding: IBindingInfo; AForce: Boolean = False): Boolean; static;",
+              "parameters": [
+                {
+                  "name": "Registry",
+                  "type": "TFunctionRegistry",
+                  "description": "Registry owning the binding."
+                },
+                {
+                  "name": "Binding",
+                  "type": "IBindingInfo",
+                  "description": "Binding to profile and rebind."
+                },
+                {
+                  "name": "AForce",
+                  "type": "Boolean",
+                  "description": "If `True`, ignores cached scores and runs a fresh live benchmark. Default is `False`."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "Boolean",
+                  "description": "`True` if valid scores were loaded or measured and the binding was rebound; otherwise `False`."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ProfileBinding]]",
+                "[[TBindingProfiler.ProfileRegistry]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ProfileBinding"
+            },
+            {
+              "name": "ProfileRegistry",
+              "entity": "TBindingProfiler.ProfileRegistry",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Profiles benchmarkable bindings in a single TFunctionRegistry and rebinds them.",
+              "declaration": "class procedure ProfileRegistry(Registry: TFunctionRegistry; AForce: Boolean = False; AIncludeExplicit: Boolean = True); static;",
+              "parameters": [
+                {
+                  "name": "Registry",
+                  "type": "TFunctionRegistry",
+                  "description": "Registry whose bindings should be profiled."
+                },
+                {
+                  "name": "AForce",
+                  "type": "Boolean",
+                  "description": "If `True`, ignores cached scores and runs fresh live benchmarks. Default is `False`."
+                },
+                {
+                  "name": "AIncludeExplicit",
+                  "type": "Boolean",
+                  "description": "If `True`, includes bindings with `BenchmarkMode = bmExplicit`. Default is `True`."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ProfileRegistry]]",
+                "[[TFunctionRegistry.ProfileAll]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ProfileRegistry"
+            },
+            {
+              "name": "ReprofileAll",
+              "entity": "TBindingProfiler.ReprofileAll",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Forces fresh run-time profiling of benchmarkable bindings across all registered registries.",
+              "declaration": "class procedure ReprofileAll(AClearCache: Boolean = False; AIncludeExplicit: Boolean = False); static;",
+              "parameters": [
+                {
+                  "name": "AClearCache",
+                  "type": "Boolean",
+                  "description": "If `True`, clears the persisted cache file and in-memory scores before re-profiling. Default is `False`."
+                },
+                {
+                  "name": "AIncludeExplicit",
+                  "type": "Boolean",
+                  "description": "If `True`, also benchmarks bindings with `BenchmarkMode = bmExplicit`. Default is `False`."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.ReprofileAll]]",
+                "[[TBindingProfiler.ProfileRegistry]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ReprofileAll"
+            }
+          ],
+          "properties": [
+            {
+              "name": "CacheMaxAgeDays",
+              "entity": "TBindingProfiler.CacheMaxAgeDays",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Maximum age in days for cached per-binding profile entries before they are treated as stale and re-profiled. Default is 90 days; 0 disables expiration.",
+              "declaration": "class property CacheMaxAgeDays: Cardinal read GetCacheMaxAgeDays write SetCacheMaxAgeDays;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.LibraryVersion]]",
+                "[[TBindingProfiler.ClearCache]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/CacheMaxAgeDays"
+            },
+            {
+              "name": "CachePath",
+              "entity": "TBindingProfiler.CachePath",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Optional override for the directory where profile cache INI files are stored.",
+              "declaration": "class property CachePath: string read GetCachePath write SetCachePath;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.CurrentCacheFileName]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/CachePath"
+            },
+            {
+              "name": "Enabled",
+              "entity": "TBindingProfiler.Enabled",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Runtime enable/disable switch for the default profiler engine. Default is True.",
+              "declaration": "class property Enabled: Boolean read GetEnabled write SetEnabled;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.Enabled]]",
+                "[[TBindingProfiler.ProfileDebugBuilds]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/Enabled"
+            },
+            {
+              "name": "LibraryVersion",
+              "entity": "TBindingProfiler.LibraryVersion",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Library version string included in the environment fingerprint so upgrades automatically invalidate cached profiles.",
+              "declaration": "class property LibraryVersion: string read GetLibraryVersion write SetLibraryVersion;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.EnvironmentFingerprint]]",
+                "[[TBindingProfiler.CacheMaxAgeDays]]",
+                "[[GR32.Graphics32Version]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/LibraryVersion"
+            },
+            {
+              "name": "NoiseThreshold",
+              "entity": "TBindingProfiler.NoiseThreshold",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Relative tolerance margin for breaking ties between closely matched profiled variants. Default is 0.03 (3%).",
+              "declaration": "class property NoiseThreshold: Double read GetNoiseThreshold write SetNoiseThreshold;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.NoiseThreshold]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/NoiseThreshold"
+            },
+            {
+              "name": "ProfileDebugBuilds",
+              "entity": "TBindingProfiler.ProfileDebugBuilds",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Controls whether run-time profiling is active in DEBUG builds. Default is False.",
+              "declaration": "class property ProfileDebugBuilds: Boolean read GetProfileDebugBuilds write SetProfileDebugBuilds;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.Enabled]]",
+                "[[TBindingProfiler.EnvironmentFingerprint]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/ProfileDebugBuilds"
+            },
+            {
+              "name": "TimeBudgetMs",
+              "entity": "TBindingProfiler.TimeBudgetMs",
+              "unit": "GR32.Bindings.Profiler",
+              "parent": "TBindingProfiler",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Base per-binding time budget in milliseconds for live benchmarking. Default is 12 ms.",
+              "declaration": "class property TimeBudgetMs: Cardinal read GetTimeBudgetMs write SetTimeBudgetMs;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.NoiseThreshold]]"
+              ],
+              "link": "/api/GR32.Bindings.Profiler/TBindingProfiler/TimeBudgetMs"
+            }
+          ],
+          "events": [],
+          "fields": []
+        }
+      ],
+      "interfaces": [],
+      "types": [],
+      "routines": [],
+      "constants": [],
+      "variables": []
+    },
+    {
       "name": "GR32.Blend.Modes",
       "entity": "GR32.Blend.Modes",
       "kind": "Unit",
@@ -17341,6 +17689,1936 @@
       "routines": [],
       "constants": [],
       "variables": []
+    },
+    {
+      "name": "GR32_Bindings",
+      "entity": "GR32_Bindings",
+      "kind": "Unit",
+      "summary": "Provides the run-time function binding registry, CPU-aware dispatch resolution, and profiling hooks.",
+      "link": "/api/GR32_Bindings",
+      "classes": [
+        {
+          "name": "TFunctionRegistry",
+          "entity": "TFunctionRegistry",
+          "unit": "GR32_Bindings",
+          "kind": "Class",
+          "scope": "Public",
+          "declaration": "TFunctionRegistry = class(TPersistent)",
+          "inheritance": [
+            "TPersistent",
+            "TFunctionRegistry"
+          ],
+          "summary": "Manages a collection of function bindings (IBindingInfo) and coordinates CPU-aware and profile-guided function dispatch.",
+          "link": "/api/GR32_Bindings/TFunctionRegistry",
+          "constructors": [
+            {
+              "name": "Create",
+              "entity": "TFunctionRegistry.Create",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Constructor",
+              "scope": "Public",
+              "summary": "Creates a standalone TFunctionRegistry instance.",
+              "declaration": "constructor Create; virtual;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.NewRegistry]]",
+                "[[NewRegistry]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/Create"
+            }
+          ],
+          "methods": [
+            {
+              "name": "Add",
+              "entity": "TFunctionRegistry.Add",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Deprecated convenience method to add an implementation to a registered binding.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function Add(FunctionID: NativeInt; Proc: Pointer; InstructionSupport: TInstructionSupport; Priority: Integer = BindingPriorityDefault; Flags: Cardinal = 0): IFunctionInfo; overload; deprecated 'Use Bindings[].Add';",
+                  "summary": "Adds an implementation to the binding identified by FunctionID.",
+                  "parameters": [
+                    {
+                      "name": "FunctionID",
+                      "type": "NativeInt",
+                      "description": "Identifier of the target binding."
+                    },
+                    {
+                      "name": "Proc",
+                      "type": "Pointer",
+                      "description": "Pointer to the implementing routine."
+                    },
+                    {
+                      "name": "InstructionSupport",
+                      "type": "TInstructionSupport",
+                      "description": "Required CPU instruction sets."
+                    },
+                    {
+                      "name": "Priority",
+                      "type": "Integer",
+                      "description": "Static priority (smaller is better). Default is `BindingPriorityDefault`."
+                    },
+                    {
+                      "name": "Flags",
+                      "type": "Cardinal",
+                      "description": "Optional user-defined flags. Default is `0`."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IFunctionInfo",
+                      "description": "The newly created [[IFunctionInfo]]."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function Add(BindVariable: PPointer; Proc: Pointer; InstructionSupport: TInstructionSupport; Priority: Integer = BindingPriorityDefault; Flags: Cardinal = 0): IFunctionInfo; overload; deprecated 'Use Bindings[].Add';",
+                  "summary": "Adds an implementation to the binding identified by BindVariable.",
+                  "parameters": [
+                    {
+                      "name": "BindVariable",
+                      "type": "PPointer",
+                      "description": "Pointer to the bound delegate."
+                    },
+                    {
+                      "name": "Proc",
+                      "type": "Pointer",
+                      "description": "Pointer to the implementing routine."
+                    },
+                    {
+                      "name": "InstructionSupport",
+                      "type": "TInstructionSupport",
+                      "description": "Required CPU instruction sets."
+                    },
+                    {
+                      "name": "Priority",
+                      "type": "Integer",
+                      "description": "Static priority (smaller is better). Default is `BindingPriorityDefault`."
+                    },
+                    {
+                      "name": "Flags",
+                      "type": "Cardinal",
+                      "description": "Optional user-defined flags. Default is `0`."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IFunctionInfo",
+                      "description": "The newly created [[IFunctionInfo]]."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IBindingInfo.Add]]",
+                "[[TFunctionRegistry.Bindings]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/Add"
+            },
+            {
+              "name": "Clear",
+              "entity": "TFunctionRegistry.Clear",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Removes all registered bindings from this registry.",
+              "declaration": "procedure Clear;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.RegisterBinding]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/Clear"
+            },
+            {
+              "name": "EnsureProfiled",
+              "entity": "TFunctionRegistry.EnsureProfiled",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Triggers one-time deferred run-time profiling across all registered registries if not yet completed.",
+              "declaration": "class procedure EnsureProfiled;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.HasDeferredProfiled]]",
+                "[[TFunctionRegistry.ReprofileAll]]",
+                "[[TFunctionRegistry.ResetDeferredProfiling]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/EnsureProfiled"
+            },
+            {
+              "name": "FindBinding",
+              "entity": "TFunctionRegistry.FindBinding",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Looks up a registered IBindingInfo by Name, BindVariable, or FunctionID without raising an exception if not found.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function FindBinding(const Name: string): IBindingInfo; overload;",
+                  "summary": "Finds a binding by its exact Name.",
+                  "parameters": [
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "description": "Binding name to search for (case-sensitive)."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IBindingInfo",
+                      "description": "The matching [[IBindingInfo]], or `nil` if not found."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function FindBinding(BindVariable: PPointer): IBindingInfo; overload;",
+                  "summary": "Finds a binding by its BindVariable pointer.",
+                  "parameters": [
+                    {
+                      "name": "BindVariable",
+                      "type": "PPointer",
+                      "description": "Address of the delegate (`@@MyProc`)."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IBindingInfo",
+                      "description": "The matching [[IBindingInfo]], or `nil` if not found."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function FindBinding(FunctionID: NativeInt): IBindingInfo; overload;",
+                  "summary": "Finds a binding by its FunctionID key.",
+                  "parameters": [
+                    {
+                      "name": "FunctionID",
+                      "type": "NativeInt",
+                      "description": "Integer or pointer-derived function ID."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IBindingInfo",
+                      "description": "The matching [[IBindingInfo]], or `nil` if not found."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[TFunctionRegistry.Bindings]]",
+                "[[TFunctionRegistry.RegisterBinding]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/FindBinding"
+            },
+            {
+              "name": "FindFunction",
+              "entity": "TFunctionRegistry.FindFunction",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Deprecated convenience method to find the winning function pointer for a binding.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function FindFunction(FunctionID: NativeInt; PriorityCallback: TFunctionPriority = nil): Pointer; overload; deprecated 'Use Bindings[].FindFunction';",
+                  "summary": "Finds the best implementation pointer for the binding identified by FunctionID.",
+                  "parameters": [
+                    {
+                      "name": "FunctionID",
+                      "type": "NativeInt",
+                      "description": "Identifier of the target binding."
+                    },
+                    {
+                      "name": "PriorityCallback",
+                      "type": "TFunctionPriority",
+                      "description": "Optional custom priority callback."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "Pointer",
+                      "description": "Pointer to the winning implementation, or `nil`."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function FindFunction(BindVariable: PPointer; PriorityCallback: TFunctionPriority = nil): Pointer; overload; deprecated 'Use Bindings[].FindFunction';",
+                  "summary": "Finds the best implementation pointer for the binding identified by BindVariable.",
+                  "parameters": [
+                    {
+                      "name": "BindVariable",
+                      "type": "PPointer",
+                      "description": "Pointer to the bound delegate."
+                    },
+                    {
+                      "name": "PriorityCallback",
+                      "type": "TFunctionPriority",
+                      "description": "Optional custom priority callback."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "Pointer",
+                      "description": "Pointer to the winning implementation, or `nil`."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IBindingInfo.FindFunction]]",
+                "[[TFunctionRegistry.Bindings]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/FindFunction"
+            },
+            {
+              "name": "FindImplementation",
+              "entity": "TFunctionRegistry.FindImplementation",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Deprecated convenience method to search all bindings in this registry for an implementation.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function FindImplementation(const Name: string): IFunctionInfo; overload; deprecated 'Use Bindings[].FindImplementation';",
+                  "summary": "Searches all bindings for an implementation with the specified Name.",
+                  "parameters": [
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "description": "Name of the implementation to locate."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IFunctionInfo",
+                      "description": "The first matching [[IFunctionInfo]], or `nil`."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function FindImplementation(Proc: pointer): IFunctionInfo; overload; deprecated 'Use Bindings[].FindImplementation';",
+                  "summary": "Searches all bindings for an implementation with the specified function pointer.",
+                  "parameters": [
+                    {
+                      "name": "Proc",
+                      "type": "Pointer",
+                      "description": "Function pointer of the implementation to locate."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IFunctionInfo",
+                      "description": "The first matching [[IFunctionInfo]], or `nil`."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IBindingInfo.FindImplementation]]",
+                "[[TFunctionRegistry.Bindings]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/FindImplementation"
+            },
+            {
+              "name": "FindRegistry",
+              "entity": "TFunctionRegistry.FindRegistry",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Searches BindingRegistries for a registry matching Name (case-insensitive).",
+              "declaration": "class function FindRegistry(const Name: string): TFunctionRegistry;",
+              "parameters": [
+                {
+                  "name": "Name",
+                  "type": "string",
+                  "description": "Name of the registry to locate."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "TFunctionRegistry",
+                  "description": "The first matching registry, or `nil` if none is found."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.NewRegistry]]",
+                "[[TFunctionRegistry.BindingRegistries]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/FindRegistry"
+            },
+            {
+              "name": "GetEnumerator",
+              "entity": "TFunctionRegistry.GetEnumerator",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Returns an enumerator over all IBindingInfo entries registered in this registry.",
+              "declaration": "function GetEnumerator: TEnumerator<IBindingInfo>;",
+              "parameters": [],
+              "returns": [
+                {
+                  "type": "TEnumerator<IBindingInfo>",
+                  "description": "Enumerator iterating over all registered bindings."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo]]",
+                "[[IBindingInfo.GetEnumerator]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/GetEnumerator"
+            },
+            {
+              "name": "NewRegistry",
+              "entity": "TFunctionRegistry.NewRegistry",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Creates a new TFunctionRegistry, registers it in BindingRegistries, and assigns its Name.",
+              "declaration": "class function NewRegistry(const Name: string = ''): TFunctionRegistry;",
+              "parameters": [
+                {
+                  "name": "Name",
+                  "type": "string",
+                  "description": "Optional name for the registry (typically the owning unit name). Need not be unique."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "TFunctionRegistry",
+                  "description": "The newly created and globally owned registry instance."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.FindRegistry]]",
+                "[[TFunctionRegistry.BindingRegistries]]",
+                "[[NewRegistry]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/NewRegistry"
+            },
+            {
+              "name": "ProfileAll",
+              "entity": "TFunctionRegistry.ProfileAll",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Profiles benchmarkable bindings in this registry and rebinds them to their fastest variants.",
+              "declaration": "procedure ProfileAll(AForce: Boolean = False; AIncludeExplicit: Boolean = True);",
+              "parameters": [
+                {
+                  "name": "AForce",
+                  "type": "Boolean",
+                  "description": "If `True`, ignores cached scores and runs fresh live benchmarks. Default is `False`."
+                },
+                {
+                  "name": "AIncludeExplicit",
+                  "type": "Boolean",
+                  "description": "If `True`, includes bindings with `BenchmarkMode = bmExplicit`. Default is `True`."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ProfileRegistry]]",
+                "[[TFunctionRegistry.ReprofileAll]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/ProfileAll"
+            },
+            {
+              "name": "Rebind",
+              "entity": "TFunctionRegistry.Rebind",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Deprecated convenience method to rebind a single binding in this registry.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function Rebind(FunctionID: NativeInt; PriorityCallback: TFunctionPriority = nil): boolean; overload; deprecated 'Use Bindings[].Rebind';",
+                  "summary": "Rebinds the binding identified by FunctionID.",
+                  "parameters": [
+                    {
+                      "name": "FunctionID",
+                      "type": "NativeInt",
+                      "description": "Identifier of the binding to rebind."
+                    },
+                    {
+                      "name": "PriorityCallback",
+                      "type": "TFunctionPriority",
+                      "description": "Optional custom priority callback."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "boolean",
+                      "description": "`True` if a valid function pointer was bound."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function Rebind(BindVariable: PPointer; PriorityCallback: TFunctionPriority = nil): boolean; overload; deprecated 'Use Bindings[].Rebind';",
+                  "summary": "Rebinds the binding identified by BindVariable.",
+                  "parameters": [
+                    {
+                      "name": "BindVariable",
+                      "type": "PPointer",
+                      "description": "Pointer to the bound delegate."
+                    },
+                    {
+                      "name": "PriorityCallback",
+                      "type": "TFunctionPriority",
+                      "description": "Optional custom priority callback."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "boolean",
+                      "description": "`True` if a valid function pointer was bound."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IBindingInfo.Rebind]]",
+                "[[TFunctionRegistry.Bindings]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/Rebind"
+            },
+            {
+              "name": "RebindAll",
+              "entity": "TFunctionRegistry.RebindAll",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Rebinds all registered bindings in this registry.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "procedure RebindAll(PriorityCallback: TFunctionPriority = nil; AForce: boolean = False); overload;",
+                  "summary": "Rebinds all bindings in this registry using an optional PriorityCallback.",
+                  "parameters": [
+                    {
+                      "name": "PriorityCallback",
+                      "type": "TFunctionPriority",
+                      "description": "Optional custom priority callback. Pass `nil` for default resolution."
+                    },
+                    {
+                      "name": "AForce",
+                      "type": "boolean",
+                      "description": "If `True`, rebinds even bindings whose `NeedRebind` is `False`. Default is `False`."
+                    }
+                  ]
+                },
+                {
+                  "signature": "procedure RebindAll(AForce: boolean; PriorityCallback: TFunctionPriority = nil); overload; deprecated 'Use RebindAll(PriorityCallback, AForce)';",
+                  "summary": "Deprecated overload with reversed parameter order.",
+                  "parameters": [
+                    {
+                      "name": "AForce",
+                      "type": "boolean",
+                      "description": "If `True`, forces rebinding of all bindings."
+                    },
+                    {
+                      "name": "PriorityCallback",
+                      "type": "TFunctionPriority",
+                      "description": "Optional custom priority callback."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IBindingInfo.Rebind]]",
+                "[[TFunctionRegistry.NeedRebind]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/RebindAll"
+            },
+            {
+              "name": "RegisterBinding",
+              "entity": "TFunctionRegistry.RegisterBinding",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Registers a delegate as a function binding in this registry.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function RegisterBinding(FunctionID: NativeInt; BindVariable: PPointer; const Name: string = ''): IBindingInfo; overload;",
+                  "summary": "Registers a binding using an explicit integer FunctionID.",
+                  "parameters": [
+                    {
+                      "name": "FunctionID",
+                      "type": "NativeInt",
+                      "description": "Unique identifier key for this binding within the registry."
+                    },
+                    {
+                      "name": "BindVariable",
+                      "type": "PPointer",
+                      "description": "Address of the delegate to bind (e.g., `@@MyProc`)."
+                    },
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "description": "Optional human-readable binding name (required for run-time profiling)."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IBindingInfo",
+                      "description": "The newly registered [[IBindingInfo]] interface."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function RegisterBinding(BindVariable: PPointer; const Name: string = ''): IBindingInfo; overload;",
+                  "summary": "Registers a binding using NativeInt(BindVariable) as its FunctionID.",
+                  "parameters": [
+                    {
+                      "name": "BindVariable",
+                      "type": "PPointer",
+                      "description": "Address of the delegate to bind (e.g., `@@MyProc`)."
+                    },
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "description": "Optional human-readable binding name (required for run-time profiling)."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IBindingInfo",
+                      "description": "The newly registered [[IBindingInfo]] interface."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IBindingInfo]]",
+                "[[IBindingInfo.Add]]",
+                "[[TFunctionRegistry.Bindings]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/RegisterBinding"
+            },
+            {
+              "name": "ReprofileAll",
+              "entity": "TFunctionRegistry.ReprofileAll",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Forces fresh run-time profiling of benchmarkable bindings across all registered registries.",
+              "declaration": "class procedure ReprofileAll(AClearCache: Boolean = False; AIncludeExplicit: Boolean = False);",
+              "parameters": [
+                {
+                  "name": "AClearCache",
+                  "type": "Boolean",
+                  "description": "If `True`, deletes the persisted cache file and clears existing scores before re-profiling. Default is `False`."
+                },
+                {
+                  "name": "AIncludeExplicit",
+                  "type": "Boolean",
+                  "description": "If `True`, also benchmarks bindings with `BenchmarkMode = bmExplicit`. Default is `False`."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.EnsureProfiled]]",
+                "[[TBindingProfiler.ReprofileAll]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/ReprofileAll"
+            },
+            {
+              "name": "ResetDeferredProfiling",
+              "entity": "TFunctionRegistry.ResetDeferredProfiling",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Resets the one-time deferred profiling gate so a future EnsureProfiled call can execute again.",
+              "declaration": "class procedure ResetDeferredProfiling;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.EnsureProfiled]]",
+                "[[TFunctionRegistry.HasDeferredProfiled]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/ResetDeferredProfiling"
+            }
+          ],
+          "properties": [
+            {
+              "name": "BindingRegistries",
+              "entity": "TFunctionRegistry.BindingRegistries",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Global list of all TFunctionRegistry instances created via NewRegistry.",
+              "declaration": "class property BindingRegistries: TObjectList<TFunctionRegistry> read FBindingRegistries;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.NewRegistry]]",
+                "[[TFunctionRegistry.FindRegistry]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/BindingRegistries"
+            },
+            {
+              "name": "Bindings",
+              "entity": "TFunctionRegistry.Bindings",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Default indexed property providing access to a registered IBindingInfo by BindVariable, FunctionID, or Name.",
+              "declaration": "property Bindings[BindVariable: PPointer]: IBindingInfo read GetBinding; default;\n// Delphi only:\nproperty Bindings[FunctionID: NativeInt]: IBindingInfo read GetBinding; default;\nproperty Bindings[const Name: string]: IBindingInfo read GetBinding; default;\n// FPC / C++Builder:\nproperty BindingsByName[const Name: string]: IBindingInfo read GetBinding;\nproperty BindingsByID[FunctionID: NativeInt]: IBindingInfo read GetBinding;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.FindBinding]]",
+                "[[IBindingInfo]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/Bindings"
+            },
+            {
+              "name": "HasDeferredProfiled",
+              "entity": "TFunctionRegistry.HasDeferredProfiled",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Indicates whether the one-time deferred profiling pass has already executed.",
+              "declaration": "class property HasDeferredProfiled: Boolean read GetHasDeferredProfiled;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.EnsureProfiled]]",
+                "[[TFunctionRegistry.ResetDeferredProfiling]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/HasDeferredProfiled"
+            },
+            {
+              "name": "Name",
+              "entity": "TFunctionRegistry.Name",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Optional name identifying this registry (typically the owning unit name).",
+              "declaration": "property Name: string read FName write FName;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.NewRegistry]]",
+                "[[TFunctionRegistry.FindRegistry]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/Name"
+            },
+            {
+              "name": "NeedRebind",
+              "entity": "TFunctionRegistry.NeedRebind",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Indicates whether any binding in this registry has been modified and requires rebinding.",
+              "declaration": "property NeedRebind: boolean read GetNeedRebind;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.NeedRebind]]",
+                "[[TFunctionRegistry.RebindAll]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/NeedRebind"
+            },
+            {
+              "name": "ProfilerEngine",
+              "entity": "TFunctionRegistry.ProfilerEngine",
+              "unit": "GR32_Bindings",
+              "parent": "TFunctionRegistry",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Active IBindingProfilerEngine used for run-time profiling and profile cache loading.",
+              "declaration": "class property ProfilerEngine: IBindingProfilerEngine read FProfilerEngine write FProfilerEngine;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine]]",
+                "[[GR32.Bindings.Profiler]]",
+                "[[TFunctionRegistry.EnsureProfiled]]"
+              ],
+              "link": "/api/GR32_Bindings/TFunctionRegistry/ProfilerEngine"
+            }
+          ],
+          "events": [],
+          "fields": []
+        }
+      ],
+      "interfaces": [
+        {
+          "name": "IBindingInfo",
+          "entity": "IBindingInfo",
+          "unit": "GR32_Bindings",
+          "kind": "Interface",
+          "scope": "Public",
+          "declaration": "IBindingInfo = interface",
+          "inheritance": [],
+          "summary": "Represents a single bound function variable, its registered candidate implementations, benchmark metadata, and rebinding operations.",
+          "link": "/api/GR32_Bindings/IBindingInfo",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "Add",
+              "entity": "IBindingInfo.Add",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Registers a candidate function implementation with this binding.",
+              "declaration": "function Add(AProc: Pointer; AInstructionSupport: TInstructionSupport; APriority: Integer = BindingPriorityDefault): IFunctionInfo;",
+              "parameters": [
+                {
+                  "name": "AProc",
+                  "type": "Pointer",
+                  "description": "Pointer to the implementing procedure or function (e.g., `@MyRoutine_SSE2`)."
+                },
+                {
+                  "name": "AInstructionSupport",
+                  "type": "TInstructionSupport",
+                  "description": "Set of CPU instruction features required by `AProc` (e.g., `[isSSE2]`)."
+                },
+                {
+                  "name": "APriority",
+                  "type": "Integer",
+                  "description": "Static priority value (smaller is better). Defaults to `BindingPriorityDefault` (`0`)."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "IFunctionInfo",
+                  "description": "The newly created [[IFunctionInfo]] metadata record for the registered implementation."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo]]",
+                "[[Binding Priority Constants]]",
+                "[[IBindingInfo.Rebind]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/Add"
+            },
+            {
+              "name": "FindFunction",
+              "entity": "IBindingInfo.FindFunction",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Selects and returns the function pointer of the best eligible implementation without modifying BindVariable.",
+              "declaration": "function FindFunction(PriorityCallback: TFunctionPriority = nil): Pointer;",
+              "parameters": [
+                {
+                  "name": "PriorityCallback",
+                  "type": "TFunctionPriority",
+                  "description": "Optional custom priority callback. When `nil`, uses profiled scores (if complete) or `DefaultPriority`."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "Pointer",
+                  "description": "Pointer to the winning implementation, or `nil` if no enabled, supported implementation exists."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.Rebind]]",
+                "[[TFunctionPriority]]",
+                "[[DefaultPriority]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/FindFunction"
+            },
+            {
+              "name": "FindImplementation",
+              "entity": "IBindingInfo.FindImplementation",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Searches this binding's registered implementations by name or function pointer.",
+              "parameters": [],
+              "returns": [],
+              "overloads": [
+                {
+                  "signature": "function FindImplementation(const Name: string): IFunctionInfo; overload;",
+                  "summary": "Finds a registered implementation by its exact Name.",
+                  "parameters": [
+                    {
+                      "name": "Name",
+                      "type": "string",
+                      "description": "Name of the implementation to locate."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IFunctionInfo",
+                      "description": "The matching [[IFunctionInfo]], or `nil` if not found."
+                    }
+                  ]
+                },
+                {
+                  "signature": "function FindImplementation(Proc: pointer): IFunctionInfo; overload;",
+                  "summary": "Finds a registered implementation by its function pointer.",
+                  "parameters": [
+                    {
+                      "name": "Proc",
+                      "type": "Pointer",
+                      "description": "Function pointer (`@Routine`) of the implementation to locate."
+                    }
+                  ],
+                  "returns": [
+                    {
+                      "type": "IFunctionInfo",
+                      "description": "The matching [[IFunctionInfo]], or `nil` if not found."
+                    }
+                  ]
+                }
+              ],
+              "seealso": [
+                "[[IFunctionInfo.Name]]",
+                "[[IFunctionInfo.Proc]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/FindImplementation"
+            },
+            {
+              "name": "GetEnumerator",
+              "entity": "IBindingInfo.GetEnumerator",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Returns an enumerator over all registered IFunctionInfo implementations of this binding.",
+              "declaration": "function GetEnumerator: TEnumerator<IFunctionInfo>;",
+              "parameters": [],
+              "returns": [
+                {
+                  "type": "TEnumerator<IFunctionInfo>",
+                  "description": "Enumerator iterating over registered implementations in reverse registration order."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo]]",
+                "[[IBindingInfo.Add]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/GetEnumerator"
+            },
+            {
+              "name": "Rebind",
+              "entity": "IBindingInfo.Rebind",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Resolves the optimal implementation and assigns it to BindVariable^.",
+              "declaration": "function Rebind(PriorityCallback: TFunctionPriority = nil; AForce: boolean = False): boolean;",
+              "parameters": [
+                {
+                  "name": "PriorityCallback",
+                  "type": "TFunctionPriority",
+                  "description": "Optional custom priority callback. Pass `nil` for default resolution (profiled scores or `DefaultPriority`)."
+                },
+                {
+                  "name": "AForce",
+                  "type": "boolean",
+                  "description": "If `True`, rebinds even when `NeedRebind` is `False` and `PriorityCallback` is `nil`. Default is `False`."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "boolean",
+                  "description": "`True` if a valid non-nil function pointer was assigned to `BindVariable^`; `False` if skipped or no eligible implementation was found."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.FindFunction]]",
+                "[[IBindingInfo.NeedRebind]]",
+                "[[TFunctionRegistry.RebindAll]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/Rebind"
+            },
+            {
+              "name": "RegisterBenchmark",
+              "entity": "IBindingInfo.RegisterBenchmark",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Registers a run-time benchmark callback, version tag, and benchmark mode for this binding.",
+              "declaration": "function RegisterBenchmark(ABenchmark: TBindingBenchmark; AVersion: Cardinal = 0; AMode: TBindingBenchmarkMode = bmAuto): IBindingInfo;",
+              "parameters": [
+                {
+                  "name": "ABenchmark",
+                  "type": "TBindingBenchmark",
+                  "description": "Benchmark callback procedure to measure candidate implementations."
+                },
+                {
+                  "name": "AVersion",
+                  "type": "Cardinal",
+                  "description": "Optional revision tag used to invalidate cached profile results when implementations change. Default is `0`."
+                },
+                {
+                  "name": "AMode",
+                  "type": "TBindingBenchmarkMode",
+                  "description": "Controls whether the binding is profiled automatically (`bmAuto`) or only on explicit request (`bmExplicit`). Default is `bmAuto`."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "IBindingInfo",
+                  "description": "Returns `Self` for convenient chaining."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingBenchmark]]",
+                "[[TBindingBenchmarkMode]]",
+                "[[IBindingInfo.Benchmark]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/RegisterBenchmark"
+            }
+          ],
+          "properties": [
+            {
+              "name": "Benchmark",
+              "entity": "IBindingInfo.Benchmark",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Optional benchmark callback used for run-time profiling of this binding's variants.",
+              "declaration": "property Benchmark: TBindingBenchmark read GetBenchmark write DoSetBenchmark;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingBenchmark]]",
+                "[[IBindingInfo.RegisterBenchmark]]",
+                "[[IBindingInfo.BenchmarkMode]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/Benchmark"
+            },
+            {
+              "name": "BenchmarkMode",
+              "entity": "IBindingInfo.BenchmarkMode",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Controls whether this binding is profiled automatically (bmAuto) or only when explicitly requested (bmExplicit).",
+              "declaration": "property BenchmarkMode: TBindingBenchmarkMode read GetBenchmarkMode write SetBenchmarkMode;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingBenchmarkMode]]",
+                "[[IBindingInfo.RegisterBenchmark]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/BenchmarkMode"
+            },
+            {
+              "name": "BenchmarkVersion",
+              "entity": "IBindingInfo.BenchmarkVersion",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Optional revision number used to invalidate cached profile results when implementations or benchmark workloads change.",
+              "declaration": "property BenchmarkVersion: Cardinal read GetBenchmarkVersion write SetBenchmarkVersion;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.RegisterBenchmark]]",
+                "[[IBindingInfo.ProfiledSignature]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/BenchmarkVersion"
+            },
+            {
+              "name": "BindVariable",
+              "entity": "IBindingInfo.BindVariable",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Pointer to the delegate that receives the bound implementation address.",
+              "declaration": "property BindVariable: PPointer read GetBindVariable;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.Rebind]]",
+                "[[TFunctionRegistry.RegisterBinding]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/BindVariable"
+            },
+            {
+              "name": "FunctionID",
+              "entity": "IBindingInfo.FunctionID",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Unique integer or pointer-derived identifier for this binding within its TFunctionRegistry.",
+              "declaration": "property FunctionID: NativeInt read GetFunctionID;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.RegisterBinding]]",
+                "[[TFunctionRegistry.FindBinding]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/FunctionID"
+            },
+            {
+              "name": "HasName",
+              "entity": "IBindingInfo.HasName",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Indicates whether an explicit Name has been assigned to this binding.",
+              "declaration": "property HasName: Boolean read GetHasName;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.Name]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/HasName"
+            },
+            {
+              "name": "Name",
+              "entity": "IBindingInfo.Name",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Optional human-readable name for this binding, or a fallback hex address string if unnamed.",
+              "declaration": "property Name: string read GetName write SetName;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.HasName]]",
+                "[[TFunctionRegistry.FindBinding]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/Name"
+            },
+            {
+              "name": "NeedRebind",
+              "entity": "IBindingInfo.NeedRebind",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Indicates whether this binding has been modified and requires rebinding.",
+              "declaration": "property NeedRebind: boolean read GetNeedRebind write SetNeedRebind;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.Rebind]]",
+                "[[TFunctionRegistry.NeedRebind]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/NeedRebind"
+            },
+            {
+              "name": "ProfiledSignature",
+              "entity": "IBindingInfo.ProfiledSignature",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Hash signature of the benchmark version and eligible variant set matching the currently stored profile scores.",
+              "declaration": "property ProfiledSignature: string read GetProfiledSignature write SetProfiledSignature;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.BenchmarkVersion]]",
+                "[[IBindingProfilerEngine]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingInfo/ProfiledSignature"
+            }
+          ],
+          "events": [],
+          "fields": []
+        },
+        {
+          "name": "IBindingProfiler",
+          "entity": "IBindingProfiler",
+          "unit": "GR32_Bindings",
+          "kind": "Interface",
+          "scope": "Public",
+          "declaration": "IBindingProfiler = interface",
+          "inheritance": [],
+          "summary": "Session interface passed to a TBindingBenchmark callback to drive warmup, interleaved timing, and pause/resume control.",
+          "link": "/api/GR32_Bindings/IBindingProfiler",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "Next",
+              "entity": "IBindingProfiler.Next",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Advances the profiling session to the next candidate invocation and outputs its function pointer and calibrated iteration count.",
+              "declaration": "function Next(out Proc: Pointer; out Iterations: Integer): Boolean;",
+              "parameters": [
+                {
+                  "name": "Proc",
+                  "type": "Pointer",
+                  "description": "Receives the pointer to the next candidate implementation to invoke when `Next` returns `True`, or `nil` when finished."
+                },
+                {
+                  "name": "Iterations",
+                  "type": "Integer",
+                  "description": "Receives the number of times the benchmark body should execute in a tight loop during this invocation, or `0` when finished."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "Boolean",
+                  "description": "`True` if another warmup or timed invocation should be executed; `False` when all rounds have completed."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingBenchmark]]",
+                "[[IBindingProfiler.Pause]]",
+                "[[IBindingProfiler.Resume]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfiler/Next"
+            },
+            {
+              "name": "Pause",
+              "entity": "IBindingProfiler.Pause",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Temporarily pauses the active invocation timer.",
+              "declaration": "procedure Pause;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfiler.Resume]]",
+                "[[IBindingProfiler.Next]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfiler/Pause"
+            },
+            {
+              "name": "Resume",
+              "entity": "IBindingProfiler.Resume",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfiler",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Resumes the active invocation timer after a call to Pause.",
+              "declaration": "procedure Resume;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfiler.Pause]]",
+                "[[IBindingProfiler.Next]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfiler/Resume"
+            }
+          ],
+          "properties": [],
+          "events": [],
+          "fields": []
+        },
+        {
+          "name": "IBindingProfilerEngine",
+          "entity": "IBindingProfilerEngine",
+          "unit": "GR32_Bindings",
+          "kind": "Interface",
+          "scope": "Public",
+          "declaration": "IBindingProfilerEngine = interface",
+          "inheritance": [],
+          "summary": "Pluggable engine interface responsible for executing binding benchmarks, persisting profile caches, and loading cached scores.",
+          "link": "/api/GR32_Bindings/IBindingProfilerEngine",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "ClearCache",
+              "entity": "IBindingProfilerEngine.ClearCache",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Deletes persisted profile cache data for the current environment and clears all in-memory scores.",
+              "declaration": "procedure ClearCache;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.ReprofileAll]]",
+                "[[TBindingProfiler.ClearCache]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/ClearCache"
+            },
+            {
+              "name": "ProfileAll",
+              "entity": "IBindingProfilerEngine.ProfileAll",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Profiles benchmarkable bindings across all registered TFunctionRegistry instances.",
+              "declaration": "procedure ProfileAll(AForce: Boolean = False; AIncludeExplicit: Boolean = False);",
+              "parameters": [
+                {
+                  "name": "AForce",
+                  "type": "Boolean",
+                  "description": "If `True`, forces fresh live benchmarking even when cached scores exist. Default is `False`."
+                },
+                {
+                  "name": "AIncludeExplicit",
+                  "type": "Boolean",
+                  "description": "If `True`, includes bindings with `BenchmarkMode = bmExplicit`. Default is `False`."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionRegistry.EnsureProfiled]]",
+                "[[TFunctionRegistry.ReprofileAll]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/ProfileAll"
+            },
+            {
+              "name": "ProfileBinding",
+              "entity": "IBindingProfilerEngine.ProfileBinding",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Profiles a single binding if eligible, updates candidate scores, and persists the results to cache.",
+              "declaration": "function ProfileBinding(Registry: TFunctionRegistry; const Binding: IBindingInfo; AForce: Boolean = False): Boolean;",
+              "parameters": [
+                {
+                  "name": "Registry",
+                  "type": "TFunctionRegistry",
+                  "description": "Registry owning the binding."
+                },
+                {
+                  "name": "Binding",
+                  "type": "IBindingInfo",
+                  "description": "Binding to profile."
+                },
+                {
+                  "name": "AForce",
+                  "type": "Boolean",
+                  "description": "If `True`, ignores in-memory and on-disk cached scores and runs a fresh live benchmark. Default is `False`."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "Boolean",
+                  "description": "`True` if valid scores were loaded or measured; `False` if the binding is ineligible or benchmarking failed."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ProfileRegistry]]",
+                "[[IBindingProfilerEngine.TryLoadProfile]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/ProfileBinding"
+            },
+            {
+              "name": "ProfileRegistry",
+              "entity": "IBindingProfilerEngine.ProfileRegistry",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Profiles benchmarkable bindings within a single function registry and rebinds them.",
+              "declaration": "procedure ProfileRegistry(Registry: TFunctionRegistry; AForce: Boolean = False; AIncludeExplicit: Boolean = True);",
+              "parameters": [
+                {
+                  "name": "Registry",
+                  "type": "TFunctionRegistry",
+                  "description": "Registry whose bindings should be profiled."
+                },
+                {
+                  "name": "AForce",
+                  "type": "Boolean",
+                  "description": "If `True`, forces fresh live benchmarking even when cached scores exist. Default is `False`."
+                },
+                {
+                  "name": "AIncludeExplicit",
+                  "type": "Boolean",
+                  "description": "If `True`, includes bindings with `BenchmarkMode = bmExplicit`. Default is `True`."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ProfileAll]]",
+                "[[TFunctionRegistry.ProfileAll]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/ProfileRegistry"
+            },
+            {
+              "name": "TryLoadProfile",
+              "entity": "IBindingProfilerEngine.TryLoadProfile",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Loads cached profile scores for a binding from storage without running live benchmarks.",
+              "declaration": "function TryLoadProfile(Registry: TFunctionRegistry; const Binding: IBindingInfo): Boolean;",
+              "parameters": [
+                {
+                  "name": "Registry",
+                  "type": "TFunctionRegistry",
+                  "description": "Registry owning the binding."
+                },
+                {
+                  "name": "Binding",
+                  "type": "IBindingInfo",
+                  "description": "Binding whose cached profile scores should be loaded."
+                }
+              ],
+              "returns": [
+                {
+                  "type": "Boolean",
+                  "description": "`True` if valid cached scores matching the current eligible variant set were loaded; otherwise `False`."
+                }
+              ],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingProfilerEngine.ProfileBinding]]",
+                "[[IBindingInfo.Rebind]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/TryLoadProfile"
+            }
+          ],
+          "properties": [
+            {
+              "name": "Enabled",
+              "entity": "IBindingProfilerEngine.Enabled",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Enables or disables run-time profiling and profile cache loading.",
+              "declaration": "property Enabled: Boolean read GetEnabled write SetEnabled;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.Enabled]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/Enabled"
+            },
+            {
+              "name": "NoiseThreshold",
+              "entity": "IBindingProfilerEngine.NoiseThreshold",
+              "unit": "GR32_Bindings",
+              "parent": "IBindingProfilerEngine",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Relative tolerance margin used to break ties between closely matched profiled variants.",
+              "declaration": "property NoiseThreshold: Double read GetNoiseThreshold write SetNoiseThreshold;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TBindingProfiler.NoiseThreshold]]",
+                "[[IFunctionInfo.ProfileScore]]"
+              ],
+              "link": "/api/GR32_Bindings/IBindingProfilerEngine/NoiseThreshold"
+            }
+          ],
+          "events": [],
+          "fields": []
+        },
+        {
+          "name": "IFunctionInfo",
+          "entity": "IFunctionInfo",
+          "unit": "GR32_Bindings",
+          "kind": "Interface",
+          "scope": "Public",
+          "declaration": "IFunctionInfo = interface",
+          "inheritance": [],
+          "summary": "Describes a single registered implementation variant of a bound function, including its CPU requirements, priority, flags, and profile score.",
+          "link": "/api/GR32_Bindings/IFunctionInfo",
+          "constructors": [],
+          "methods": [
+            {
+              "name": "ClearProfileScore",
+              "entity": "IFunctionInfo.ClearProfileScore",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Clears any stored profile score and resets HasProfileScore to False.",
+              "declaration": "procedure ClearProfileScore;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo.SetProfileScore]]",
+                "[[IFunctionInfo.ProfileScore]]",
+                "[[IFunctionInfo.HasProfileScore]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/ClearProfileScore"
+            },
+            {
+              "name": "SetProfileScore",
+              "entity": "IFunctionInfo.SetProfileScore",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Method",
+              "scope": "Public",
+              "summary": "Assigns a measured or cached execution score (in nanoseconds) to this implementation and sets HasProfileScore to True.",
+              "declaration": "procedure SetProfileScore(Value: Double);",
+              "parameters": [
+                {
+                  "name": "Value",
+                  "type": "Double",
+                  "description": "Measured execution time in nanoseconds per invocation (lower is better)."
+                }
+              ],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo.ProfileScore]]",
+                "[[IFunctionInfo.HasProfileScore]]",
+                "[[IFunctionInfo.ClearProfileScore]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/SetProfileScore"
+            }
+          ],
+          "properties": [
+            {
+              "name": "Binding",
+              "entity": "IFunctionInfo.Binding",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Reference to the parent IBindingInfo that this implementation belongs to.",
+              "declaration": "property Binding: IBindingInfo read GetBinding;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/Binding"
+            },
+            {
+              "name": "Enabled",
+              "entity": "IFunctionInfo.Enabled",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Controls whether this implementation is eligible for binding selection. Default is True.",
+              "declaration": "property Enabled: boolean read GetEnabled write SetEnabled;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.Rebind]]",
+                "[[IBindingInfo.NeedRebind]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/Enabled"
+            },
+            {
+              "name": "Flags",
+              "entity": "IFunctionInfo.Flags",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Optional user-defined bitmask flags for use in custom TFunctionPriority callbacks.",
+              "declaration": "property Flags: Cardinal read GetFlags write DoSetFlags;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[TFunctionPriority]]",
+                "[[IBindingInfo.NeedRebind]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/Flags"
+            },
+            {
+              "name": "HasName",
+              "entity": "IFunctionInfo.HasName",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Indicates whether an explicit Name has been assigned to this implementation.",
+              "declaration": "property HasName: Boolean read GetHasName;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo.Name]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/HasName"
+            },
+            {
+              "name": "HasProfileScore",
+              "entity": "IFunctionInfo.HasProfileScore",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Indicates whether a run-time ProfileScore has been measured or loaded from cache.",
+              "declaration": "property HasProfileScore: Boolean read GetHasProfileScore;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo.ProfileScore]]",
+                "[[IFunctionInfo.SetProfileScore]]",
+                "[[IFunctionInfo.ClearProfileScore]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/HasProfileScore"
+            },
+            {
+              "name": "InstructionSupport",
+              "entity": "IFunctionInfo.InstructionSupport",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Set of CPU instruction set features required by this implementation.",
+              "declaration": "property InstructionSupport: TInstructionSupport read GetInstructionSupport;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[GR32.CPUID.TInstructionSupport]]",
+                "[[DefaultPriorityProc]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/InstructionSupport"
+            },
+            {
+              "name": "Name",
+              "entity": "IFunctionInfo.Name",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Human-readable name identifying this implementation, or a fallback hex address string if unnamed.",
+              "declaration": "property Name: string read GetName write DoSetName;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo.HasName]]",
+                "[[IBindingInfo.FindImplementation]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/Name"
+            },
+            {
+              "name": "Priority",
+              "entity": "IFunctionInfo.Priority",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Static priority value for this implementation, where smaller values represent higher priority.",
+              "declaration": "property Priority: Integer read GetPriority write SetPriority;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[Binding Priority Constants]]",
+                "[[DefaultPriorityProc]]",
+                "[[IBindingInfo.NeedRebind]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/Priority"
+            },
+            {
+              "name": "Proc",
+              "entity": "IFunctionInfo.Proc",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Raw pointer to the implementing procedure or function.",
+              "declaration": "property Proc: Pointer read GetProc;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IBindingInfo.BindVariable]]",
+                "[[IBindingInfo.Add]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/Proc"
+            },
+            {
+              "name": "ProfileScore",
+              "entity": "IFunctionInfo.ProfileScore",
+              "unit": "GR32_Bindings",
+              "parent": "IFunctionInfo",
+              "kind": "Property",
+              "scope": "Public",
+              "summary": "Measured execution time in nanoseconds per benchmark invocation (lower is better).",
+              "declaration": "property ProfileScore: Double read GetProfileScore;",
+              "parameters": [],
+              "returns": [],
+              "overloads": [],
+              "seealso": [
+                "[[IFunctionInfo.HasProfileScore]]",
+                "[[IFunctionInfo.SetProfileScore]]",
+                "[[IBindingProfilerEngine.NoiseThreshold]]"
+              ],
+              "link": "/api/GR32_Bindings/IFunctionInfo/ProfileScore"
+            }
+          ],
+          "events": [],
+          "fields": []
+        }
+      ],
+      "types": [
+        {
+          "name": "TBindingBenchmark",
+          "entity": "TBindingBenchmark",
+          "unit": "GR32_Bindings",
+          "kind": "Type",
+          "summary": "Procedural callback type used to benchmark candidate implementations of a function binding at run time.",
+          "declaration": "type TBindingBenchmark = procedure(const Profiler: IBindingProfiler);",
+          "parameters": [
+            {
+              "name": "Profiler",
+              "type": "IBindingProfiler",
+              "description": "Profiler session interface that yields each candidate function pointer and measures invocation time."
+            }
+          ],
+          "returns": [],
+          "overloads": [],
+          "seealso": [
+            "[[IBindingProfiler]]",
+            "[[IBindingInfo.RegisterBenchmark]]",
+            "[[TBindingBenchmarkMode]]"
+          ],
+          "link": "/api/GR32_Bindings/TBindingBenchmark"
+        },
+        {
+          "name": "TBindingBenchmarkMode",
+          "entity": "TBindingBenchmarkMode",
+          "unit": "GR32_Bindings",
+          "kind": "Type",
+          "summary": "Controls whether a binding's benchmark is executed automatically or only on explicit request.",
+          "declaration": "type TBindingBenchmarkMode = (bmAuto, bmExplicit);",
+          "parameters": [],
+          "returns": [],
+          "overloads": [],
+          "seealso": [
+            "[[IBindingInfo.BenchmarkMode]]",
+            "[[IBindingInfo.RegisterBenchmark]]",
+            "[[IBindingProfilerEngine]]"
+          ],
+          "link": "/api/GR32_Bindings/TBindingBenchmarkMode"
+        },
+        {
+          "name": "TFunctionPriority",
+          "entity": "TFunctionPriority",
+          "unit": "GR32_Bindings",
+          "kind": "Type",
+          "summary": "Callback function type used to evaluate and rank candidate function implementations during binding resolution.",
+          "declaration": "type TFunctionPriority = function(const Info: IFunctionInfo): Integer;",
+          "parameters": [
+            {
+              "name": "Info",
+              "type": "IFunctionInfo",
+              "description": "Metadata describing a candidate implementation."
+            }
+          ],
+          "returns": [
+            {
+              "type": "Integer",
+              "description": "Computed priority score (lower is better), or `TFunctionRegistry.INVALID_PRIORITY` to exclude the candidate."
+            }
+          ],
+          "overloads": [],
+          "seealso": [
+            "[[DefaultPriorityProc]]",
+            "[[DefaultPriority]]",
+            "[[IBindingInfo.Rebind]]",
+            "[[TFunctionRegistry.RebindAll]]"
+          ],
+          "link": "/api/GR32_Bindings/TFunctionPriority"
+        }
+      ],
+      "routines": [
+        {
+          "name": "DefaultPriorityProc",
+          "entity": "DefaultPriorityProc",
+          "unit": "GR32_Bindings",
+          "kind": "Function",
+          "summary": "Default TFunctionPriority implementation that filters by host CPU instruction support and returns the implementation's static Priority.",
+          "declaration": "function DefaultPriorityProc(const Info: IFunctionInfo): Integer;",
+          "parameters": [
+            {
+              "name": "Info",
+              "type": "IFunctionInfo",
+              "description": "Candidate implementation metadata to evaluate."
+            }
+          ],
+          "returns": [
+            {
+              "type": "Integer",
+              "description": "`Info.Priority` if all required CPU instruction sets are supported by the host; otherwise `TFunctionRegistry.INVALID_PRIORITY`."
+            }
+          ],
+          "overloads": [],
+          "seealso": [
+            "[[DefaultPriority]]",
+            "[[TFunctionPriority]]",
+            "[[GR32_System.CPU]]"
+          ],
+          "link": "/api/GR32_Bindings/DefaultPriorityProc"
+        },
+        {
+          "name": "NewRegistry",
+          "entity": "NewRegistry",
+          "unit": "GR32_Bindings",
+          "kind": "Function",
+          "summary": "Creates, registers, and returns a new TFunctionRegistry instance.",
+          "declaration": "function NewRegistry(const Name: string = ''): TFunctionRegistry;",
+          "parameters": [
+            {
+              "name": "Name",
+              "type": "string",
+              "description": "Optional name identifying the registry (typically the owning unit name). Need not be unique."
+            }
+          ],
+          "returns": [
+            {
+              "type": "TFunctionRegistry",
+              "description": "The newly created and globally tracked registry instance."
+            }
+          ],
+          "overloads": [],
+          "seealso": [
+            "[[TFunctionRegistry.NewRegistry]]",
+            "[[TFunctionRegistry.FindRegistry]]",
+            "[[TFunctionRegistry.BindingRegistries]]"
+          ],
+          "link": "/api/GR32_Bindings/NewRegistry"
+        }
+      ],
+      "constants": [
+        {
+          "name": "Binding Priority Constants",
+          "entity": "Binding Priority Constants",
+          "unit": "GR32_Bindings",
+          "kind": "Constant",
+          "summary": "Standard priority offset constants used when registering function binding implementations.",
+          "declaration": "const\n  BindingPriorityDefault = 0;   // Default priority\n  BindingPriorityBetter = -1;   // Negative = Better\n  BindingPriorityWorse = 1;     // Positive = Worse",
+          "parameters": [],
+          "returns": [],
+          "overloads": [],
+          "seealso": [
+            "[[IFunctionInfo.Priority]]",
+            "[[IBindingInfo.Add]]",
+            "[[DefaultPriorityProc]]"
+          ],
+          "link": "/api/GR32_Bindings/Binding Priority Constants"
+        },
+        {
+          "name": "INVALID_PRIORITY",
+          "entity": "INVALID_PRIORITY",
+          "unit": "GR32_Bindings",
+          "kind": "Constant",
+          "summary": "Deprecated sentinel priority value indicating an unsupported or ineligible function implementation.",
+          "declaration": "const INVALID_PRIORITY: Integer = MaxInt deprecated 'Use TFunctionRegistry.INVALID_PRIORITY';",
+          "parameters": [],
+          "returns": [],
+          "overloads": [],
+          "seealso": [
+            "[[TFunctionRegistry]]",
+            "[[DefaultPriorityProc]]"
+          ],
+          "link": "/api/GR32_Bindings/INVALID_PRIORITY"
+        }
+      ],
+      "variables": [
+        {
+          "name": "DefaultPriority",
+          "entity": "DefaultPriority",
+          "unit": "GR32_Bindings",
+          "kind": "Variable",
+          "summary": "Global default TFunctionPriority callback used when no explicit priority callback is provided.",
+          "declaration": "var DefaultPriority: TFunctionPriority = DefaultPriorityProc;",
+          "parameters": [],
+          "returns": [],
+          "overloads": [],
+          "seealso": [
+            "[[DefaultPriorityProc]]",
+            "[[TFunctionPriority]]",
+            "[[IBindingInfo.Rebind]]"
+          ],
+          "link": "/api/GR32_Bindings/DefaultPriority"
+        }
+      ]
     },
     {
       "name": "GR32_Blend",
